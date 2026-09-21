@@ -1,7 +1,14 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
-import { render } from "@testing-library/react";
+import { fireEvent, render, waitFor, cleanup } from "@testing-library/react";
 import { ReceiveQR } from "../ReceiveQR.jsx";
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  delete navigator.clipboard;
+  delete document.execCommand;
+});
 
 describe("ReceiveQR Component", () => {
   it("renders empty disconnected state when no publicKey provided", () => {
@@ -20,5 +27,37 @@ describe("ReceiveQR Component", () => {
     expect(container.textContent).toContain("Your Stellar Address");
     expect(container.textContent).toContain(testKey);
     expect(container.querySelector("svg")).toBeTruthy();
+  });
+
+  it("reports successful address copy accessibly", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    const { getByRole } = render(<ReceiveQR publicKey="GTEST" />);
+
+    fireEvent.click(getByRole("button", { name: "Copy Address" }));
+
+    await waitFor(() => expect(getByRole("status").textContent).toBe("Address copied to clipboard."));
+    expect(writeText).toHaveBeenCalledWith("GTEST");
+  });
+
+  it("uses the legacy clipboard API when the async API is unavailable", async () => {
+    const execCommand = vi.fn().mockReturnValue(true);
+    Object.defineProperty(document, "execCommand", { configurable: true, value: execCommand });
+    const { getByRole } = render(<ReceiveQR publicKey="GTEST" />);
+
+    fireEvent.click(getByRole("button", { name: "Copy Address" }));
+
+    await waitFor(() => expect(getByRole("status").textContent).toBe("Address copied to clipboard."));
+    expect(execCommand).toHaveBeenCalledWith("copy");
+  });
+
+  it("reports clipboard failures and offers a manual fallback", async () => {
+    const writeText = vi.fn().mockRejectedValue(new Error("permission denied"));
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    const { getByRole } = render(<ReceiveQR publicKey="GTEST" />);
+
+    fireEvent.click(getByRole("button", { name: "Copy Address" }));
+
+    await waitFor(() => expect(getByRole("status").textContent).toContain("Could not copy address"));
   });
 });

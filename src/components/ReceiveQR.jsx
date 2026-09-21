@@ -6,7 +6,7 @@ import { QRCodeSVG } from "qrcode.react";
  * copy-to-clipboard button.
  */
 export function ReceiveQR({ publicKey, size = 180, loading = false }) {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("idle");
 
   if (loading) {
     return (
@@ -23,11 +23,41 @@ export function ReceiveQR({ publicKey, size = 180, loading = false }) {
 
   async function handleCopy() {
     try {
-      await navigator.clipboard.writeText(publicKey);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(publicKey);
+        } catch {
+          // Fall through to the legacy API when permission or browser support blocks the async API.
+          copyWithLegacyApi();
+        }
+      } else {
+        copyWithLegacyApi();
+      }
+
+      setCopyStatus("success");
+      window.setTimeout(() => setCopyStatus("idle"), 2000);
     } catch {
-      // Clipboard API unavailable (e.g. insecure context) — fail silently.
+      setCopyStatus("error");
+      window.setTimeout(() => setCopyStatus("idle"), 3000);
+    }
+  }
+
+  function copyWithLegacyApi() {
+    // The async Clipboard API is unavailable in older browsers and insecure contexts.
+    const textArea = document.createElement("textarea");
+    textArea.value = publicKey;
+    textArea.setAttribute("readonly", "");
+    textArea.style.position = "fixed";
+    textArea.style.opacity = "0";
+    document.body.appendChild(textArea);
+    try {
+      textArea.select();
+      const copied = document.execCommand("copy");
+      if (!copied) {
+        throw new Error("Clipboard copy was rejected");
+      }
+    } finally {
+      textArea.remove();
     }
   }
 
@@ -55,10 +85,10 @@ export function ReceiveQR({ publicKey, size = 180, loading = false }) {
       </div>
       <button
         type="button"
-        className={`stellar-ui-btn stellar-ui-btn-secondary stellar-ui-copy-btn ${copied ? "is-copied" : ""}`}
+        className={`stellar-ui-btn stellar-ui-btn-secondary stellar-ui-copy-btn ${copyStatus === "success" ? "is-copied" : ""} ${copyStatus === "error" ? "is-copy-error" : ""}`}
         onClick={handleCopy}
       >
-        {copied ? (
+        {copyStatus === "success" ? (
           <>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="20 6 9 17 4 12" />
@@ -75,6 +105,9 @@ export function ReceiveQR({ publicKey, size = 180, loading = false }) {
           </>
         )}
       </button>
+      <span className="stellar-ui-copy-status" role="status" aria-live="polite">
+        {copyStatus === "success" ? "Address copied to clipboard." : copyStatus === "error" ? "Could not copy address. Please select and copy it manually." : ""}
+      </span>
     </div>
   );
 }
