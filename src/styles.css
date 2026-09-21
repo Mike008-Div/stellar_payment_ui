@@ -285,6 +285,21 @@
   color: var(--stellar-success);
 }
 
+.stellar-ui-copy-btn.is-copy-error {
+  background: var(--stellar-danger-bg);
+  border-color: var(--stellar-danger-border);
+  color: var(--stellar-danger);
+}
+
+.stellar-ui-copy-status {
+  display: block;
+  min-height: 1em;
+  margin-top: 6px;
+  color: var(--stellar-text-secondary);
+  font-size: 12px;
+  text-align: center;
+}
+
 .stellar-ui-chip {
   background: var(--stellar-bg-elevated);
   border: 1px solid var(--stellar-border);
