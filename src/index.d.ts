@@ -59,7 +59,7 @@ export interface UseStellarAccountResult {
   nativeBalance: BalanceRecord | null;
   loading: boolean;
   error: string | null;
-  refetch: () => Promise<void>;
+  refresh: () => Promise<void>;
 }
 
 export interface WalletAdapter {
@@ -86,7 +86,7 @@ export interface UseWalletResult extends WalletAdapter {
 
 export interface NetworkConfig {
   horizonUrl?: string;
-  networkPassphrase?: string;
+  passphrase?: string;
 }
 
 export declare const Balance: ComponentType<BalanceProps>;
