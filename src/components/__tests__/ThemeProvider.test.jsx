@@ -1,0 +1,30 @@
+import { describe, it, expect } from "vitest";
+import React from "react";
+import { render, fireEvent } from "@testing-library/react";
+import { ThemeProvider, useTheme } from "../ThemeProvider.jsx";
+
+function ThemeProbe() {
+  const { theme, setTheme } = useTheme();
+  return (
+    <button type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+      current:{theme}
+    </button>
+  );
+}
+
+describe("ThemeProvider", () => {
+  it("exposes theme and working setTheme via useTheme()", () => {
+    const { container, getByRole } = render(
+      <ThemeProvider theme="dark" customTheme={{ "--stellar-accent": "#8b5cf6" }}>
+        <ThemeProbe />
+      </ThemeProvider>
+    );
+    const root = container.querySelector(".stellar-ui-theme-root");
+    expect(root.getAttribute("data-stellar-theme")).toBe("dark");
+    expect(getByRole("button").textContent).toBe("current:dark");
+
+    fireEvent.click(getByRole("button"));
+    expect(root.getAttribute("data-stellar-theme")).toBe("light");
+    expect(getByRole("button").textContent).toBe("current:light");
+  });
+});

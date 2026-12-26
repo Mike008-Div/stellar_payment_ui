@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const ThemeContext = createContext({
   theme: "dark",
@@ -25,13 +25,19 @@ export function ThemeProvider({
   customTheme = {},
   className = "",
 }) {
-  const value = useMemo(() => ({ theme }), [theme]);
+  const [activeTheme, setActiveTheme] = useState(theme);
+
+  useEffect(() => {
+    setActiveTheme(theme);
+  }, [theme]);
+
+  const value = useMemo(() => ({ theme: activeTheme, setTheme: setActiveTheme }), [activeTheme]);
 
   return (
     <ThemeContext.Provider value={value}>
       <div
-        data-stellar-theme={theme}
-        className={`stellar-ui-theme-root ${className}`}
+        data-stellar-theme={activeTheme}
+        className={`stellar-ui-theme-root ${className}`.trim()}
         style={customTheme}
       >
         {children}
