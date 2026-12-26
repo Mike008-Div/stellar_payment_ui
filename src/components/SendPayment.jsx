@@ -17,6 +17,7 @@ import { getServer, getNetworkPassphrase } from "../lib/horizon.js";
 export function SendPayment({
   sourcePublicKey,
   signTransaction,
+  walletName = "wallet",
   asset,
   assets,
   onSuccess,
@@ -196,7 +197,7 @@ export function SendPayment({
           {sending ? (
             <>
               <span className="stellar-ui-spinner"></span>
-              <span>Confirming with Freighter...</span>
+              <span>Confirming with {walletName}...</span>
             </>
           ) : (
             <>
