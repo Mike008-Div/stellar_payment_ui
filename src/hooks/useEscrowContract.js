@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { Address, nativeToScVal, scValToNative } from "@stellar/stellar-sdk";
+import { Address, scValToNative } from "@stellar/stellar-sdk";
 import { buildContractCall, submitSorobanTransaction, getSorobanServer } from "../lib/soroban.js";
 
 /**
