@@ -54,5 +54,5 @@ export function useFreighter() {
     [publicKey]
   );
 
-  return { publicKey, available, connecting, error, connect, disconnect, signTransaction };
+  return { walletType: "freighter", publicKey, available, connecting, error, connect, disconnect, signTransaction };
 }
