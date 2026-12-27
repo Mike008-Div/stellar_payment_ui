@@ -41,7 +41,7 @@ export function useAlbedo() {
 
       throw new Error("Albedo SDK is not installed. Please install @albedo-link/intent or use the Albedo browser extension.");
     } catch (err) {
-      const msg = err.message || "Failed to connect to Albedo";
+      const msg = err?.message || String(err || "Failed to connect to Albedo");
       setError(msg);
       throw err;
     } finally {
@@ -69,7 +69,7 @@ export function useAlbedo() {
 
         throw new Error("Albedo wallet not available for transaction signing.");
       } catch (err) {
-        setError(err.message);
+        setError(err?.message || String(err));
         throw err;
       }
     },

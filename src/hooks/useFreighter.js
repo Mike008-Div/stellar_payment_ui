@@ -32,7 +32,7 @@ export function useFreighter() {
       setPublicKey(key);
       return key;
     } catch (err) {
-      setError(err.message);
+      setError(err?.message || String(err));
       throw err;
     } finally {
       setConnecting(false);

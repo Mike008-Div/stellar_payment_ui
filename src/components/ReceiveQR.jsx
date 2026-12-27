@@ -1,5 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
+
+const VISUALLY_HIDDEN = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  margin: -1,
+  padding: 0,
+  border: 0,
+  overflow: "hidden",
+  clip: "rect(0, 0, 0, 0)",
+  whiteSpace: "nowrap",
+};
 
 /**
  * This shows a scannable QR code for the account's public key, plus a
@@ -7,6 +19,12 @@ import { QRCodeSVG } from "qrcode.react";
  */
 export function ReceiveQR({ publicKey, size = 180, loading = false }) {
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return undefined;
+    const timer = setTimeout(() => setCopied(false), 1500);
+    return () => clearTimeout(timer);
+  }, [copied]);
 
   if (loading) {
     return (
@@ -25,7 +43,6 @@ export function ReceiveQR({ publicKey, size = 180, loading = false }) {
     try {
       await navigator.clipboard.writeText(publicKey);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
     } catch {
       // Clipboard API unavailable (e.g. insecure context) — fail silently.
     }
@@ -75,6 +92,9 @@ export function ReceiveQR({ publicKey, size = 180, loading = false }) {
           </>
         )}
       </button>
+      <span role="status" aria-live="polite" style={VISUALLY_HIDDEN}>
+        {copied ? "Copied!" : ""}
+      </span>
     </div>
   );
 }

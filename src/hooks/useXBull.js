@@ -37,7 +37,7 @@ export function useXBull() {
       }
       throw new Error("xBull Wallet is not detected. Please install the xBull browser extension.");
     } catch (err) {
-      const msg = err.message || "Failed to connect to xBull";
+      const msg = err?.message || String(err || "Failed to connect to xBull");
       setError(msg);
       throw err;
     } finally {
@@ -62,7 +62,7 @@ export function useXBull() {
         }
         throw new Error("xBull Wallet not available for transaction signing.");
       } catch (err) {
-        setError(err.message);
+        setError(err?.message || String(err));
         throw err;
       }
     },
