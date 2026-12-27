@@ -16,6 +16,9 @@ let rpcUrl = "https://soroban-testnet.stellar.org";
  * Configure the Soroban RPC server endpoint.
  */
 export function configureSorobanRpc(url) {
+  if (typeof url !== "string" || !url.trim()) {
+    throw new Error("configureSorobanRpc requires a non-empty RPC URL string.");
+  }
   rpcUrl = url;
 }
 

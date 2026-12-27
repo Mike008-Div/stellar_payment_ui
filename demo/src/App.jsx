@@ -28,6 +28,7 @@ export default function App() {
   const [escrowDuration, setEscrowDuration] = useState("3600");
   const [escrowIdToManage, setEscrowIdToManage] = useState("");
   const [escrowDetails, setEscrowDetails] = useState(null);
+  const [createStatus, setCreateStatus] = useState(null); // { type: "ok" | "error", message }
 
   const wallet = useWallet("freighter");
   const {
@@ -51,6 +52,7 @@ export default function App() {
 
   async function handleCreateEscrow(e) {
     e.preventDefault();
+    setCreateStatus(null);
     try {
       const res = await escrow.createEscrow({
         payee,
@@ -58,9 +60,9 @@ export default function App() {
         amount: escrowAmount,
         releaseAfterSeconds: Number(escrowDuration),
       });
-      alert(`Escrow created! Result: ${JSON.stringify(res)}`);
+      setCreateStatus({ type: "ok", message: `Escrow created! Result: ${JSON.stringify(res)}` });
     } catch (err) {
-      alert(`Error creating escrow: ${err.message}`);
+      setCreateStatus({ type: "error", message: `Error creating escrow: ${err?.message || String(err)}` });
     }
   }
 
@@ -244,6 +246,15 @@ export default function App() {
                   {escrow.loading ? "Creating on Soroban…" : "Create Escrow"}
                 </button>
               </form>
+              {createStatus && (
+                <div
+                  role={createStatus.type === "error" ? "alert" : "status"}
+                  className={`stellar-ui-status stellar-ui-status-${createStatus.type}`}
+                  style={{ marginTop: 12, overflowWrap: "anywhere" }}
+                >
+                  {createStatus.message}
+                </div>
+              )}
             </section>
 
             {/* Manage Existing Escrow */}
