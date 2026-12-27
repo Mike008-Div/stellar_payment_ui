@@ -1,5 +1,5 @@
 import { ReactNode, ComponentType } from "react";
-import { Asset, Server } from "@stellar/stellar-sdk";
+import { Asset } from "@stellar/stellar-sdk";
 
 export interface BalanceProps {
   publicKey?: string | null;
@@ -89,6 +89,35 @@ export interface NetworkConfig {
   passphrase?: string;
 }
 
+export interface EscrowWallet {
+  publicKey?: string | null;
+  signTransaction?: (xdr: string) => Promise<string>;
+}
+
+export interface CreateEscrowParams {
+  payee: string;
+  assetContractId: string;
+  amount: number | string;
+  releaseAfterSeconds: number | string;
+}
+
+export interface SorobanTransactionResult {
+  hash: string;
+  status: string;
+  returnValue: unknown | null;
+}
+
+export interface UseEscrowContractResult {
+  loading: boolean;
+  error: string | null;
+  lastResult: SorobanTransactionResult | null;
+  createEscrow: (params: CreateEscrowParams) => Promise<SorobanTransactionResult>;
+  fundEscrow: (escrowId: number | string) => Promise<SorobanTransactionResult>;
+  releaseEscrow: (escrowId: number | string) => Promise<SorobanTransactionResult>;
+  refundEscrow: (escrowId: number | string) => Promise<SorobanTransactionResult>;
+  fetchEscrow: (escrowId: number | string) => Promise<unknown | null>;
+}
+
 export declare const Balance: ComponentType<BalanceProps>;
 export declare const ReceiveQR: ComponentType<ReceiveQRProps>;
 export declare const SendPayment: ComponentType<SendPaymentProps>;
@@ -107,5 +136,9 @@ export declare function useXBull(): WalletAdapter;
 export declare function useWallet(initialWallet?: string): UseWalletResult;
 
 export declare function configureNetwork(config: NetworkConfig): void;
-export declare function getServer(): Server;
-export declare function getNetworkPassphrase(): string;
+export declare function configureSorobanRpc(url: string): void;
+
+export declare function useEscrowContract(
+  contractId: string,
+  wallet?: EscrowWallet | null
+): UseEscrowContractResult;
