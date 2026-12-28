@@ -20,3 +20,9 @@ export function getServer() {
 export function getNetworkPassphrase() {
   return networkPassphrase;
 }
+
+/** Build a Stellar.Expert transaction URL matching the active network passphrase. */
+export function getExplorerTxUrl(txHash, passphrase = networkPassphrase) {
+  const network = passphrase === Networks.PUBLIC ? "public" : "testnet";
+  return `https://stellar.expert/explorer/${network}/tx/${txHash}`;
+}

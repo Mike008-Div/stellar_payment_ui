@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getServer } from "../lib/horizon.js";
+import { getServer, getExplorerTxUrl } from "../lib/horizon.js";
 
 /**
  * This lists an account's recent payments (incoming and outgoing).
@@ -146,7 +146,7 @@ export function TransactionHistory({ publicKey, limit = 10 }) {
                 )}
                 {txHash && (
                   <a
-                    href={`https://stellar.expert/explorer/testnet/tx/${txHash}`}
+                    href={getExplorerTxUrl(txHash)}
                     target="_blank"
                     rel="noreferrer"
                     className="stellar-ui-history-link"

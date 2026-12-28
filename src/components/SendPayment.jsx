@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { TransactionBuilder, Operation, Asset, Memo, BASE_FEE } from "@stellar/stellar-sdk";
-import { getServer, getNetworkPassphrase } from "../lib/horizon.js";
+import { getServer, getNetworkPassphrase, getExplorerTxUrl } from "../lib/horizon.js";
 
 /**
  * This is a self-contained direct-payment form. Builds a classic Stellar payment transaction,
@@ -218,7 +218,7 @@ export function SendPayment({
             <span>{status.message}</span>
             {status.ok && status.message.includes("Hash:") && (
               <a
-                href={`https://stellar.expert/explorer/testnet/tx/${status.message.split("Hash: ")[1]}`}
+                href={getExplorerTxUrl(status.message.split("Hash: ")[1])}
                 target="_blank"
                 rel="noreferrer"
                 className="stellar-ui-status-link"
