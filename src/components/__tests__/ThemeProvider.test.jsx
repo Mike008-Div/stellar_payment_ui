@@ -42,4 +42,13 @@ describe("ThemeProvider", () => {
     const { container } = render(<ThemeProvider theme="auto">x</ThemeProvider>);
     expect(container.firstChild.getAttribute("data-stellar-theme")).toBe("auto");
   });
+
+  it("injects customTheme as inline CSS custom properties", () => {
+    const { container } = render(
+      <ThemeProvider customTheme={{ "--stellar-accent": "#8b5cf6", "--stellar-radius": "4px" }}>x</ThemeProvider>
+    );
+    const root = container.firstChild;
+    expect(root.style.getPropertyValue("--stellar-accent")).toBe("#8b5cf6");
+    expect(root.style.getPropertyValue("--stellar-radius")).toBe("4px");
+  });
 });
