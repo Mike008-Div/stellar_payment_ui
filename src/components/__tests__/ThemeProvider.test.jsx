@@ -70,4 +70,11 @@ describe("ThemeProvider", () => {
     expect(container.firstChild.getAttribute("data-stellar-theme")).toBe("light");
     expect(container.textContent).toBe("current:light");
   });
+
+  it("useTheme() outside a provider returns the dark default and a no-op setTheme", () => {
+    const { getByRole } = render(<ThemeProbe />);
+    expect(getByRole("button").textContent).toBe("current:dark");
+    fireEvent.click(getByRole("button"));
+    expect(getByRole("button").textContent).toBe("current:dark");
+  });
 });
