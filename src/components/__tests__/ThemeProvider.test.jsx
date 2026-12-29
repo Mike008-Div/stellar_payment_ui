@@ -77,4 +77,13 @@ describe("ThemeProvider", () => {
     fireEvent.click(getByRole("button"));
     expect(getByRole("button").textContent).toBe("current:dark");
   });
+
+  it("renders its children inside the theme root", () => {
+    const { container, getByText } = render(
+      <ThemeProvider theme="light">
+        <span>payment form</span>
+      </ThemeProvider>
+    );
+    expect(container.firstChild.contains(getByText("payment form"))).toBe(true);
+  });
 });
