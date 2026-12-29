@@ -8,8 +8,8 @@ let networkPassphrase = Networks.TESTNET;
  * Call this once, before rendering any components, if you're not
  * targeting Testnet.
  */
-export function configureNetwork({ horizonUrl, passphrase }) {
-  if (horizonUrl) server = new Horizon.Server(horizonUrl);
+export function configureNetwork({ horizonUrl, passphrase, allowHttp }) {
+  if (horizonUrl) server = new Horizon.Server(horizonUrl, { allowHttp: Boolean(allowHttp) });
   if (passphrase) networkPassphrase = passphrase;
 }
 
