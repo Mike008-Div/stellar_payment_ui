@@ -56,4 +56,11 @@ describe("ThemeProvider", () => {
     const { container } = render(<ThemeProvider>x</ThemeProvider>);
     expect(container.firstChild.getAttribute("style")).toBeNull();
   });
+
+  it("forwards className next to the root class", () => {
+    const { container } = render(<ThemeProvider className="my-app wide">x</ThemeProvider>);
+    expect(container.firstChild.className).toBe("stellar-ui-theme-root my-app wide");
+    const bare = render(<ThemeProvider>x</ThemeProvider>).container.firstChild;
+    expect(bare.className).toBe("stellar-ui-theme-root");
+  });
 });
