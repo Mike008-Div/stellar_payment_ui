@@ -32,4 +32,9 @@ describe("ThemeProvider", () => {
     const { container } = render(<ThemeProvider theme="light">x</ThemeProvider>);
     expect(container.firstChild.getAttribute("data-stellar-theme")).toBe("light");
   });
+
+  it("defaults to the dark theme when no theme is given", () => {
+    const { container } = render(<ThemeProvider>x</ThemeProvider>);
+    expect(container.firstChild.getAttribute("data-stellar-theme")).toBe("dark");
+  });
 });
