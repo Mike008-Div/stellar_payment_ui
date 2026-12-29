@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `configureNetwork` accepts `allowHttp` and turns it on for `http://` Horizon URLs, so `configureNetwork({ horizonUrl: "http://localhost:8000" })` works against a local quickstart instead of throwing `Cannot connect to insecure horizon server`.
 - Contributor tooling: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`, `.devcontainer/devcontainer.json`, and `.env.example`.
 - Documentation suite under `docs/` (install, configuration, architecture, troubleshooting, and per-module guides) validated by `scripts/check-doc-links.mjs`.
+- `ThemeProvider` unit tests covering `data-stellar-theme` for `light`, `dark` (default) and `auto`, `customTheme` CSS variables injected inline, `className` forwarding, theme prop changes, and `useTheme()` inside and outside a provider.
 - CI enhancements: `npm test` (Vitest + `@testing-library/react`), `demo/` build, `lint`, `docs.yml`, `security.yml` (CodeQL, `npm audit`, `cargo-audit`), `dependabot.yml`, and `malware-guard.yml`.
 - Scoped Stellar Wave issue catalog in `ISSUES.md` synced with GitHub issues.
 
