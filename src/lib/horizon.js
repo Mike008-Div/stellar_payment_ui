@@ -9,7 +9,12 @@ let networkPassphrase = Networks.TESTNET;
  * targeting Testnet.
  */
 export function configureNetwork({ horizonUrl, passphrase, allowHttp }) {
-  if (horizonUrl) server = new Horizon.Server(horizonUrl, { allowHttp: Boolean(allowHttp) });
+  if (horizonUrl) {
+    // A plain-HTTP URL is almost always a local quickstart node, which the
+    // SDK refuses unless allowHttp is set, so turn it on for http:// URLs.
+    const insecure = horizonUrl.startsWith("http://");
+    server = new Horizon.Server(horizonUrl, { allowHttp: allowHttp ?? insecure });
+  }
   if (passphrase) networkPassphrase = passphrase;
 }
 
