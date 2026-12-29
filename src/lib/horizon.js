@@ -12,7 +12,7 @@ export function configureNetwork({ horizonUrl, passphrase, allowHttp }) {
   if (horizonUrl) {
     // A plain-HTTP URL is almost always a local quickstart node, which the
     // SDK refuses unless allowHttp is set, so turn it on for http:// URLs.
-    const insecure = horizonUrl.startsWith("http://");
+    const insecure = /^http:\/\//i.test(horizonUrl);
     server = new Horizon.Server(horizonUrl, { allowHttp: allowHttp ?? insecure });
   }
   if (passphrase) networkPassphrase = passphrase;
