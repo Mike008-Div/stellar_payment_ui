@@ -51,4 +51,9 @@ describe("ThemeProvider", () => {
     expect(root.style.getPropertyValue("--stellar-accent")).toBe("#8b5cf6");
     expect(root.style.getPropertyValue("--stellar-radius")).toBe("4px");
   });
+
+  it("sets no inline style when customTheme is left out", () => {
+    const { container } = render(<ThemeProvider>x</ThemeProvider>);
+    expect(container.firstChild.getAttribute("style")).toBeNull();
+  });
 });
