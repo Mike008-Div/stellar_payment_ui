@@ -27,4 +27,9 @@ describe("ThemeProvider", () => {
     expect(root.getAttribute("data-stellar-theme")).toBe("light");
     expect(getByRole("button").textContent).toBe("current:light");
   });
+
+  it("sets data-stellar-theme to light when theme=\"light\"", () => {
+    const { container } = render(<ThemeProvider theme="light">x</ThemeProvider>);
+    expect(container.firstChild.getAttribute("data-stellar-theme")).toBe("light");
+  });
 });
