@@ -7,6 +7,13 @@ let networkPassphrase = Networks.TESTNET;
  * Point the library at a different Horizon instance / network.
  * Call this once, before rendering any components, if you're not
  * targeting Testnet.
+ *
+ * @param {object} config
+ * @param {string} [config.horizonUrl] - Horizon base URL
+ * @param {string} [config.passphrase] - network passphrase
+ * @param {boolean} [config.allowHttp] - allow a plain-HTTP Horizon URL. Defaults
+ *   to true for `http://` URLs (such as a local quickstart on
+ *   `http://localhost:8000`) and false otherwise; pass `false` to refuse them.
  */
 export function configureNetwork({ horizonUrl, passphrase, allowHttp }) {
   if (horizonUrl) {

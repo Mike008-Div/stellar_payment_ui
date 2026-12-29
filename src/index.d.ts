@@ -87,6 +87,8 @@ export interface UseWalletResult extends WalletAdapter {
 export interface NetworkConfig {
   horizonUrl?: string;
   passphrase?: string;
+  /** Allow a plain-HTTP Horizon URL. Defaults to true for `http://` URLs. */
+  allowHttp?: boolean;
 }
 
 export interface EscrowWallet {
