@@ -37,4 +37,9 @@ describe("ThemeProvider", () => {
     const { container } = render(<ThemeProvider>x</ThemeProvider>);
     expect(container.firstChild.getAttribute("data-stellar-theme")).toBe("dark");
   });
+
+  it("passes theme=\"auto\" through unchanged", () => {
+    const { container } = render(<ThemeProvider theme="auto">x</ThemeProvider>);
+    expect(container.firstChild.getAttribute("data-stellar-theme")).toBe("auto");
+  });
 });
