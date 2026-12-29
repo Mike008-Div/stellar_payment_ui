@@ -6,7 +6,7 @@ Call `configureNetwork` (`src/lib/horizon.js`) and `configureSorobanRpc` (`src/l
 
 | Function | Parameters | Default |
 |---|---|---|
-| `configureNetwork({ horizonUrl, passphrase })` | `horizonUrl?: string`, `passphrase?: string` | `https://horizon-testnet.stellar.org`, `Networks.TESTNET` |
+| `configureNetwork({ horizonUrl, passphrase, allowHttp })` | `horizonUrl?: string`, `passphrase?: string`, `allowHttp?: boolean` | `https://horizon-testnet.stellar.org`, `Networks.TESTNET`; `allowHttp` is true for `http://` URLs |
 | `configureSorobanRpc(url)` | `url: string` | `https://soroban-testnet.stellar.org` |
 
 Example for Stellar Mainnet:
@@ -21,6 +21,17 @@ configureNetwork({
 });
 configureSorobanRpc("https://soroban-rpc.mainnet.stellar.org");
 ```
+
+Example for a local `stellar/quickstart` node, which serves Horizon over plain HTTP:
+
+```js
+configureNetwork({
+  horizonUrl: "http://localhost:8000",
+  passphrase: "Standalone Network ; February 2017",
+});
+```
+
+`http://` URLs turn on `allowHttp` automatically. Pass `allowHttp: false` to refuse them, for example in a production build that must only talk to HTTPS.
 
 ## Component & Hook Options
 
