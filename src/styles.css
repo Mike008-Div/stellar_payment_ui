@@ -298,10 +298,15 @@
   transition: var(--stellar-transition);
 }
 
-.stellar-ui-chip:hover {
+.stellar-ui-chip:hover:not(:disabled) {
   border-color: var(--stellar-accent-light);
   color: #ffffff;
   background: #252e3f;
+}
+
+.stellar-ui-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* --------------------------------------------------------------------------

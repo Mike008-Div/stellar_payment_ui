@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 - Added missing `@testing-library/react` devDependency and synced `package-lock.json` so `npm ci` and `npm test` pass cleanly.
+- `SendPayment` disables its `5`/`25`/`100` quick-amount chips, inputs and asset picker while a payment is submitting (and when no account is connected), so the amount can't change mid-submission.
 - Formatted `contracts/escrow/src/lib.rs` to pass `cargo fmt --all -- --check`.
 
 ## [0.1.0] - 2026-10-22

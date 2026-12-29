@@ -14,3 +14,5 @@
 ```bash
 npm test
 ```
+
+`SendPayment` disables the quick-amount chips, the recipient, amount and memo fields and the asset picker while `sending` is true or no `sourcePublicKey` is connected, so nothing can change the transaction while the wallet is signing it.

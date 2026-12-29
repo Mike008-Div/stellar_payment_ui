@@ -108,6 +108,7 @@ export function SendPayment({
             value={destination}
             onChange={(e) => setDestination(e.target.value.trim())}
             placeholder="GA5Z... or G..."
+            disabled={sending || !sourcePublicKey}
             required
             autoComplete="off"
             spellCheck="false"
@@ -125,6 +126,7 @@ export function SendPayment({
                 key={preset}
                 className="stellar-ui-chip"
                 onClick={() => setAmount(preset)}
+                disabled={sending || !sourcePublicKey}
               >
                 {preset} {assetCode}
               </button>
@@ -138,6 +140,7 @@ export function SendPayment({
             onChange={(e) => setAmount(e.target.value)}
             placeholder="0.00"
             inputMode="decimal"
+            disabled={sending || !sourcePublicKey}
             required
             autoComplete="off"
           />
@@ -146,6 +149,7 @@ export function SendPayment({
               className="stellar-ui-addon-select"
               value={selectedAssetIndex}
               onChange={(e) => setSelectedAssetIndex(Number(e.target.value))}
+              disabled={sending || !sourcePublicKey}
               aria-label="Select asset"
             >
               {activeAssetList.map((a, i) => {
@@ -175,6 +179,7 @@ export function SendPayment({
             maxLength={28}
             onChange={(e) => setMemo(e.target.value)}
             placeholder="Payment memo reference"
+            disabled={sending || !sourcePublicKey}
             autoComplete="off"
           />
         </div>
