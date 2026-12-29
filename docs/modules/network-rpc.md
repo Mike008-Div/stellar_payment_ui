@@ -2,7 +2,7 @@
 
 ## Owned Files
 
-- `src/lib/horizon.js` — `configureNetwork({ horizonUrl, passphrase })`, `getServer()`, `getNetworkPassphrase()` (defaults to Testnet Horizon and `Networks.TESTNET`).
+- `src/lib/horizon.js` — `configureNetwork({ horizonUrl, passphrase, allowHttp })`, `getServer()`, `getNetworkPassphrase()` (defaults to Testnet Horizon and `Networks.TESTNET`).
 - `src/lib/soroban.js` — `configureSorobanRpc(url)`, `getSorobanServer()`, `buildContractCall({ contractId, method, args, sourcePublicKey })`, `submitSorobanTransaction(signedXdr)`.
 - `src/hooks/useStellarAccount.js` — `useStellarAccount(publicKey, { pollMs = 0 })` returning `{ account, balances, nativeBalance, loading, error, refresh }`.
 - `src/index.js` — Public package entry point.

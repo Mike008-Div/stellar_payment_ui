@@ -22,3 +22,7 @@ Run `npm run setup` (or `npm install`) from the repository root so `node_modules
 ## Windows: `cargo test` fails with `linker 'link.exe' not found`
 
 Install Visual Studio Build Tools with the **Desktop development with C++** workload so Cargo can compile Rust host proc-macros (`soroban-sdk` derive macros).
+
+## `Cannot connect to insecure horizon server`
+
+The Stellar SDK refuses `http://` Horizon URLs unless `allowHttp` is set. `configureNetwork` sets it for you on `http://` URLs, so this means `allowHttp: false` was passed explicitly, or a `Horizon.Server` was created outside `configureNetwork`. For a local quickstart, call `configureNetwork({ horizonUrl: "http://localhost:8000" })`.
