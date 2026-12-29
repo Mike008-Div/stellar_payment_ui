@@ -63,4 +63,11 @@ describe("ThemeProvider", () => {
     const bare = render(<ThemeProvider>x</ThemeProvider>).container.firstChild;
     expect(bare.className).toBe("stellar-ui-theme-root");
   });
+
+  it("follows a changed theme prop", () => {
+    const { container, rerender } = render(<ThemeProvider theme="dark"><ThemeProbe /></ThemeProvider>);
+    rerender(<ThemeProvider theme="light"><ThemeProbe /></ThemeProvider>);
+    expect(container.firstChild.getAttribute("data-stellar-theme")).toBe("light");
+    expect(container.textContent).toBe("current:light");
+  });
 });
